@@ -83,3 +83,23 @@ Each completed task must include:
 ## Current baseline
 
 The repository initially contained only a short README. The master project already has a substantial DX12 and MTB LSR surface, so this stream should extend and validate existing architecture rather than create a competing renderer or duplicate master files.
+
+
+## Progress
+
+### G1 — Capability model (initial contract complete)
+- Added `include/mtb/graphics/adapter_capabilities.hpp`.
+- Added `tests/adapter_capabilities_test.cpp`.
+- The model distinguishes Unknown, Unsupported and Supported states.
+- Includes vendor/device identity, dedicated video memory, API feature level, software-adapter status, shader and ray-tracing capability.
+- DirectX 12, Vulkan and CPU-reference APIs are represented independently.
+- No GPU is required for the contract test.
+
+Validation performed locally:
+```sh
+g++ -std=c++14 -Wall -Wextra -Werror -pedantic -Iinclude tests/adapter_capabilities_test.cpp -o adapter_capabilities_test
+./adapter_capabilities_test
+```
+Result: PASS.
+
+This is a platform-neutral contract test only; it does not claim that a physical AMD GPU, DirectX 12, Vulkan or ray tracing has been detected. Runtime adapter discovery and hardware validation remain open tasks.
