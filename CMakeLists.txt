@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 3.16)
+project(MTBStudioXGraphicsModules LANGUAGES CXX)
+
+enable_testing()
+
+add_executable(adapter_capabilities_test tests/adapter_capabilities_test.cpp)
+target_include_directories(adapter_capabilities_test PRIVATE include)
+target_compile_features(adapter_capabilities_test PRIVATE cxx_std_14)
+add_test(NAME adapter_capabilities_test COMMAND adapter_capabilities_test)
+
+add_executable(backend_policy_test tests/backend_policy_test.cpp)
+target_include_directories(backend_policy_test PRIVATE include)
+target_compile_features(backend_policy_test PRIVATE cxx_std_14)
+add_test(NAME backend_policy_test COMMAND backend_policy_test)
