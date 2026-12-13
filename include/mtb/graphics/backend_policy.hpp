@@ -43,8 +43,9 @@ inline BackendSelection select_backend(
     else if (policy.preferred == Api::Vulkan) preferred = vulkan;
     else preferred = cpu;
 
-    if (preferred && preferred->available() &&
-        (policy.allow_software_adapter || !preferred->software_adapter)) {
+    if (preferred && preferred->api_support == Support::Supported &&
+        (preferred->api == Api::CpuReference ||
+         policy.allow_software_adapter || !preferred->software_adapter)) {
         return {policy.preferred, SelectionStatus::SelectedPreferred};
     }
 
